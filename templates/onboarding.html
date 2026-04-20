@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - School Setup</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { background-color: #f8f9fa; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+        .setup-card { border: none; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width: 900px; width: 100%; overflow: hidden; }
+        .header-bg { background: #4f46e5; padding: 40px; color: white; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div class="container p-3 my-5">
+    <div class="card setup-card mx-auto">
+        <div class="header-bg">
+            <i class="fas fa-university fs-1 mb-2 text-white" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.2));"></i>
+            <h2 class="fw-bold mb-0">Welcome to School ERP</h2>
+            <p class="mb-0 text-white-50 fs-5 mt-2">The complete minimal offline management system.</p>
+        </div>
+        
+        <div class="row g-0">
+            <!-- Left Side: New Setup -->
+            <div class="col-md-6 p-5 border-end">
+                <h4 class="fw-bold mb-1 text-dark"><i class="fas fa-magic text-primary me-2"></i> Start Fresh</h4>
+                <p class="text-muted small mb-4">Complete this quick setup if you are creating a brand new school.</p>
+                
+                <form method="POST">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="new_setup">
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold text-uppercase">School Name</label>
+                        <input type="text" name="institution_name" class="form-control bg-light" placeholder="e.g. Delhi Public School" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label text-muted small fw-bold text-uppercase">Address</label>
+                        <input type="text" name="institution_address" class="form-control bg-light" placeholder="Complete Address" required>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label text-muted small fw-bold text-uppercase">Official Email</label>
+                        <input type="email" name="official_email" class="form-control bg-light" placeholder="admin@school.com" required>
+                    </div>
+
+                    <hr class="my-4">
+                    <h5 class="fw-bold mb-3 text-dark"><i class="fas fa-user-shield text-success me-2"></i> Admin Security Setup</h5>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Admin Username</label>
+                            <input type="text" name="admin_username" class="form-control bg-light" placeholder="e.g. principal" required>
+                        </div>
+                        <div class="col-md-6 mb-4">
+                            <label class="form-label text-muted small fw-bold text-uppercase">Admin Password</label>
+                            <input type="password" name="admin_password" class="form-control bg-light" placeholder="Create a strong password" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary w-100 fw-bold shadow-sm" style="background: #4f46e5; border: none;">
+                        Complete Setup & Launch <i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <!-- Right Side: Restore Backup -->
+            <div class="col-md-6 p-5 bg-light d-flex flex-column justify-content-center">
+                <div class="text-center mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-white shadow-sm mb-3" style="width: 70px; height: 70px;">
+                        <i class="fas fa-undo-alt fs-3 text-warning"></i>
+                    </div>
+                    <h4 class="fw-bold text-dark">Already have data?</h4>
+                    <p class="text-muted small">If you are reinstalling this software, you can skip the setup and restore all your students and records from a previous backup.</p>
+                </div>
+
+                <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+                    <h6 class="fw-bold mb-3"><i class="fas fa-file-database me-2"></i> Upload .sqlite3 File</h6>
+                    <form method="POST" enctype="multipart/form-data" onsubmit="return confirm('WARNING: This will replace the empty database. Proceed?');">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="restore_backup">
+                        <div class="mb-3">
+                            <input class="form-control form-control-sm" type="file" name="backup_file" accept=".sqlite3" required>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100 fw-bold shadow-sm">
+                            <i class="fas fa-cloud-upload-alt me-2"></i> Restore Data
+                        </button>
+                    </form>
+                </div>
+                
+                <p class="text-center text-muted small mt-4">
+                    <i class="fas fa-info-circle me-1"></i> For cloud backup, we recommend syncing your DB file folder with Google Drive for Desktop automatically.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

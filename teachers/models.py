@@ -1,7 +1,8 @@
-
 from django.db import models
 from django.core.validators import EmailValidator, RegexValidator
 from django.utils import timezone
+from django.contrib.auth.models import User
+from accounts.models import UserProfile
 
 class Teacher(models.Model):
     # Personal Information
@@ -23,6 +24,7 @@ class Teacher(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE, null=True, blank=True)
     
     class Meta:
         verbose_name = "Teacher"
@@ -39,3 +41,19 @@ class Teacher(models.Model):
     @property
     def display_name(self):
         return f"{self.name} - {self.subject}"
+
+    def save(self, *args, **kwargs):
+        if not self.user:
+            base_username = self.name.lower().replace(' ', '')
+            username = base_username
+            counter = 1
+            while User.objects.filter(username=username).exists():
+                username = f"{base_username}{counter}"
+                counter += 1
+                
+            password = f"{username}@123"
+            
+            user = User.objects.create_user(username=username, password=password, email=self.email)
+            UserProfile.objects.create(user=user, role='teacher')
+            self.user = user
+        super().save(*args, **kwargs)

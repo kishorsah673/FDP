@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Portal - {{ sys_settings.institution_name }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1">Welcome, {{ request.user.student.name }}</h2>
+        <p class="text-muted">Student Portal &bull; Roll No: {{ request.user.student.roll_number }}</p>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center bg-light text-primary rounded-circle mb-3 mx-auto" style="width: 60px; height: 60px;">
+                <i class="fas fa-calendar-check fs-4"></i>
+            </div>
+            <h6 class="fw-bold mb-1">My Attendance</h6>
+            <h3 class="fw-bold text-success mb-0">--%</h3>
+            <p class="text-muted small mt-2 mb-0">Monthly attendance</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center bg-light text-warning rounded-circle mb-3 mx-auto" style="width: 60px; height: 60px;">
+                <i class="fas fa-chart-line fs-4"></i>
+            </div>
+            <h6 class="fw-bold mb-1">Exam Results</h6>
+            <h3 class="fw-bold text-dark mb-0">--</h3>
+            <p class="text-muted small mt-2 mb-0">Latest marks</p>
+        </div>
+    </div>
+    
+    <div class="col-md-6 col-xl-4">
+        <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+            <div class="d-inline-flex align-items-center justify-content-center bg-light text-danger rounded-circle mb-3 mx-auto" style="width: 60px; height: 60px;">
+                <i class="fas fa-money-check-alt fs-4"></i>
+            </div>
+            <h6 class="fw-bold mb-1">Pending Fees</h6>
+            <h3 class="fw-bold text-danger mb-0">₹0</h3>
+            <p class="text-muted small mt-2 mb-0">No dues pending</p>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 p-5 text-center mt-4">
+    <i class="fas fa-graduation-cap text-primary opacity-25 mb-4" style="font-size: 5rem;"></i>
+    <h4 class="fw-bold">Your academic records are currently being updated.</h4>
+    <p class="text-muted mx-auto" style="max-width: 500px;">Check back later to view your full timetable, syllabus progress, and test results.</p>
+</div>
+{% endblock %}

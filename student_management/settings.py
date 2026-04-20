@@ -16,7 +16,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework',
-    'accounts', 'students', 'teachers', 'classes', 'attendance', 'exams', 'subjects', 'timetable', 'fees', 'progress'
+    'accounts', 'students', 'teachers', 'classes', 'attendance', 'exams', 'subjects', 'timetable', 'fees', 'progress', 'drive_backup'
 ]
 
 MIDDLEWARE = [
@@ -27,6 +27,8 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'drive_backup.middleware.OnboardingMiddleware',
+    'drive_backup.middleware.RoleAccessMiddleware',
 ]
 
 ROOT_URLCONF = 'student_management.urls'

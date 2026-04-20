@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}Teacher Portal - {{ sys_settings.institution_name }}{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <h2 class="fw-bold mb-1">Welcome, {{ request.user.teacher.name }}</h2>
+        <p class="text-muted">Teacher Portal &bull; {{ request.user.teacher.subject }}</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 bg-primary text-white p-4">
+            <h6 class="fw-bold mb-3"><i class="fas fa-users mb-2 fs-3"></i><br>My Classes</h6>
+            <h2>--</h2>
+            <p class="mb-0 small opacity-75">Classes assigned to you</p>
+        </div>
+    </div>
+    <div class="col-md-6 col-xl-3">
+        <div class="card border-0 shadow-sm rounded-4 bg-success text-white p-4">
+            <h6 class="fw-bold mb-3"><i class="fas fa-calendar-check mb-2 fs-3"></i><br>Attendance Pending</h6>
+            <h2>--</h2>
+            <p class="mb-0 small opacity-75">Mark attendance</p>
+        </div>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm rounded-4 mt-5 p-4 text-center">
+    <div class="py-5">
+        <i class="fas fa-chalkboard-teacher text-primary opacity-50 mb-3" style="font-size: 5rem;"></i>
+        <h4 class="fw-bold mb-2">Teacher Portal</h4>
+        <p class="text-muted">Your classes and timetable will appear here once assigned by the principal.</p>
+    </div>
+</div>
+{% endblock %}

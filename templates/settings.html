@@ -200,13 +200,40 @@
                 </div>
             </div>
 
-            <div class="d-flex align-items-center justify-content-between">
+            <div class="d-flex align-items-center justify-content-between mb-4 pb-3 border-bottom">
                 <div>
                     <h6 class="mb-1 fw-bold text-dark">Enable Automated Backups</h6>
                     <p class="text-muted small mb-0">Automatically capture off-site database backups.</p>
                 </div>
                 <div class="form-check form-switch fs-4">
                     <input class="form-check-input" type="checkbox" role="switch" name="auto_backup_enabled" {% if settings.auto_backup_enabled %}checked{% endif %}>
+                </div>
+            </div>
+
+            <!-- Offline File Backup Actions -->
+            <div class="mt-4">
+                <h6 class="fw-bold text-dark mb-3"><i class="fas fa-hdd text-primary me-2"></i> Local Offline Backup</h6>
+                <div class="d-flex gap-3 align-items-center bg-light p-3 rounded-3 mb-4 border">
+                    <a href="{% url 'drive_backup_manual' %}" class="btn btn-success fw-bold px-4 shadow-sm text-nowrap">
+                        <i class="fas fa-download me-2"></i> Download Backup
+                    </a>
+                    <p class="mb-0 text-muted small">Instantly download an exact secure copy of your database. <b>Tip:</b> Keep this file safe or sync it to any cloud drive on your PC for 100% free cloud security.</p>
+                </div>
+
+                <div class="card bg-white border border-warning shadow-sm rounded-3">
+                    <div class="card-body p-3 d-flex align-items-center gap-3">
+                        <div class="text-warning fs-3 px-2"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="flex-grow-1">
+                            <h6 class="fw-bold mb-1 text-dark">Restore Existing Backup</h6>
+                            <form action="{% url 'drive_restore' %}" method="POST" enctype="multipart/form-data" class="d-flex gap-2" onsubmit="return confirm('WARNING: Uploading a database will overwrite ALL current school data immediately. This action cannot be undone. Do you want to proceed?');">
+                                {% csrf_token %}
+                                <input type="file" name="backup_file" class="form-control form-control-sm" accept=".sqlite3" required>
+                                <button type="submit" class="btn btn-warning btn-sm fw-bold px-3 shadow-sm text-dark border-0 text-nowrap" style="background-color: #f59e0b;">
+                                    <i class="fas fa-upload me-1"></i> Upload & Restore
+                                </button>
+                            </form>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -218,14 +245,49 @@
 <style>
     /* Styling for settings panel switch */
     .form-check-input:checked {
-        background-color: #10b981;
-        border-color: #10b981;
-        box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+        background-color: var(--primary);
+        border-color: var(--primary);
+        box-shadow: 0 0 10px rgba(var(--primary-rgb), 0.4);
     }
     .form-control:focus, .form-select:focus {
         background-color: #fff !important;
         border: 2px solid var(--primary) !important;
-        box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1) !important;
+        box-shadow: 0 4px 15px rgba(var(--primary-rgb), 0.1) !important;
     }
 </style>
+
+<script>
+    // Live Live-preview for Theme Color
+    document.querySelector('select[name="theme_color"]').addEventListener('change', function(e) {
+        const val = e.target.value;
+        const root = document.documentElement;
+        if(val === 'emerald') {
+            root.style.setProperty('--primary', '#10b981');
+            root.style.setProperty('--primary-dark', '#059669');
+            root.style.setProperty('--primary-rgb', '16, 185, 129');
+        } else if(val === 'sapphire') {
+            root.style.setProperty('--primary', '#2563eb');
+            root.style.setProperty('--primary-dark', '#1d4ed8');
+            root.style.setProperty('--primary-rgb', '37, 99, 235');
+        } else if(val === 'slate') {
+            root.style.setProperty('--primary', '#475569');
+            root.style.setProperty('--primary-dark', '#334155');
+            root.style.setProperty('--primary-rgb', '71, 85, 105');
+        } else {
+            root.style.setProperty('--primary', '#4f46e5'); // Indigo
+            root.style.setProperty('--primary-dark', '#4338ca');
+            root.style.setProperty('--primary-rgb', '79, 70, 229');
+        }
+        
+        // Brief notification
+        const btn = document.querySelector('button[form="settingsForm"]');
+        const oldHtml = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-exclamation-circle me-2"></i> Save Changes to Apply';
+        btn.classList.replace('btn-primary', 'btn-warning');
+        setTimeout(() => {
+            btn.innerHTML = oldHtml;
+            btn.classList.replace('btn-warning', 'btn-primary');
+        }, 3000);
+    });
+</script>
 {% endblock %}

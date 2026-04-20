@@ -14,6 +14,9 @@ class SystemSettings(models.Model):
     official_email = models.EmailField(default="admin@excellence.edu")
     institution_address = models.TextField(default="123 Education Boulevard, Knowledge City")
     
+    # Onboarding
+    is_setup_complete = models.BooleanField(default=False)
+    
     # Preferences
     enable_student_portal = models.BooleanField(default=True)
     automated_email_notifications = models.BooleanField(default=True)
