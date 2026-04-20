@@ -45,7 +45,9 @@
         letter-spacing: 0.5px;
     }
 
-    .form-control, select, textarea {
+    .form-control,
+    select,
+    textarea {
         width: 100%;
         border: 2px solid #e5e7eb;
         border-radius: 0.5rem;
@@ -56,7 +58,9 @@
         background: white;
     }
 
-    .form-control:focus, select:focus, textarea:focus {
+    .form-control:focus,
+    select:focus,
+    textarea:focus {
         border-color: #f59e0b;
         box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.1);
         outline: none;
@@ -178,47 +182,47 @@
         </div>
 
         {% if form.non_field_errors %}
-            <div class="alert alert-danger">
-                {% for error in form.non_field_errors %}
-                    <div><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
-                {% endfor %}
-            </div>
+        <div class="alert alert-danger">
+            {% for error in form.non_field_errors %}
+            <div><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+            {% endfor %}
+        </div>
         {% endif %}
 
         <form method="post" novalidate>
             {% csrf_token %}
             {% for field in form %}
-                {% if field.field.required %}
-                    <div class="form-group">
-                        <label class="form-label required-field">{{ field.label }}</label>
-                        {{ field }}
-                        {% if field.errors %}
-                            <div class="form-errors">
-                                {% for error in field.errors %}
-                                    <div><i class="fas fa-times-circle"></i> {{ error }}</div>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                        {% if field.help_text %}
-                            <span class="form-hint">{{ field.help_text|safe }}</span>
-                        {% endif %}
-                    </div>
-                {% else %}
-                    <div class="form-group">
-                        <label class="form-label">{{ field.label }}</label>
-                        {{ field }}
-                        {% if field.errors %}
-                            <div class="form-errors">
-                                {% for error in field.errors %}
-                                    <div><i class="fas fa-times-circle"></i> {{ error }}</div>
-                                {% endfor %}
-                            </div>
-                        {% endif %}
-                        {% if field.help_text %}
-                            <span class="form-hint">{{ field.help_text|safe }}</span>
-                        {% endif %}
-                    </div>
+            {% if field.field.required %}
+            <div class="form-group">
+                <label class="form-label required-field">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="form-errors">
+                    {% for error in field.errors %}
+                    <div><i class="fas fa-times-circle"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
                 {% endif %}
+                {% if field.help_text %}
+                <span class="form-hint">{{ field.help_text|safe }}</span>
+                {% endif %}
+            </div>
+            {% else %}
+            <div class="form-group">
+                <label class="form-label">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <div class="form-errors">
+                    {% for error in field.errors %}
+                    <div><i class="fas fa-times-circle"></i> {{ error }}</div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if field.help_text %}
+                <span class="form-hint">{{ field.help_text|safe }}</span>
+                {% endif %}
+            </div>
+            {% endif %}
             {% endfor %}
 
             <div class="button-group">
